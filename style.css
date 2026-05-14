@@ -1,0 +1,158 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+#water {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  cursor: none;
+
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255,255,255,0.45), transparent 28%),
+    linear-gradient(180deg, #73cfff 0%, #248de0 38%, #0b3e82 72%, #041633 100%);
+}
+
+/* 물 표면 느낌 */
+#water::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 45%,
+      rgba(255,255,255,0.18) 0px,
+      rgba(255,255,255,0.04) 24px,
+      transparent 52px,
+      transparent 92px
+    );
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 텍스트 */
+.content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  color: white;
+}
+
+h1 {
+  font-size: clamp(62px, 9vw, 150px);
+  line-height: 0.92;
+  letter-spacing: -0.08em;
+  font-weight: 900;
+  text-shadow:
+    0 12px 30px rgba(0,0,0,0.18),
+    0 0 30px rgba(255,255,255,0.25);
+  animation: titleFloat 4s ease-in-out infinite;
+}
+
+p {
+  margin-top: 26px;
+  font-size: 20px;
+  opacity: 0.9;
+}
+
+.counter {
+  margin-top: 22px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  backdrop-filter: blur(12px);
+  font-size: 16px;
+}
+
+/* 장화 커서 */
+.boot {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 96px;
+  z-index: 30;
+  pointer-events: none;
+
+  transform: translate(-50%, -50%) rotate(-18deg);
+  transform-origin: center bottom;
+
+  background: #09a8f2;
+  border-radius: 14px 14px 20px 20px;
+
+  filter: drop-shadow(0 16px 18px rgba(0,0,0,0.25));
+  transition: transform 0.1s ease;
+}
+
+/* 장화 발 부분 */
+.boot::after {
+  content: "";
+  position: absolute;
+  left: -16px;
+  bottom: -8px;
+  width: 76px;
+  height: 28px;
+  background: #0787d4;
+  border-radius: 20px 8px 16px 18px;
+}
+
+/* 장화 입구 */
+.boot::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 42px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.35);
+}
+
+.boot.stomp {
+  transform: translate(-50%, -50%) rotate(8deg) scale(0.88);
+}
+
+/* 클릭 물방울 */
+.drop {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.8);
+  pointer-events: none;
+  z-index: 20;
+  animation: splashDrop 0.75s ease-out forwards;
+}
+
+@keyframes titleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes splashDrop {
+  0% {
+    opacity: 1;
+    transform: translate(0,0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.2);
+  }
+}
